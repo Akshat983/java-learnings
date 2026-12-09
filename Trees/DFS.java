@@ -1,5 +1,7 @@
 package JavaByKK.Trees;
 
+import java.util.Stack;
+
 public class DFS {
     private static class TreeNode {
         int val;
@@ -14,5 +16,17 @@ public class DFS {
         }
     }
 
-    
+    public void dfs(TreeNode root) {
+        if(root == null) {
+            return;
+        }
+        Stack<TreeNode> st = new Stack<>();
+        st.push(root);
+        while(!st.isEmpty()) {
+            TreeNode node = st.pop();
+            System.out.println(node.val + " ");
+            if(node.right != null) st.push(node.right);
+            if(node.left != null) st.push(node.left);
+        }
+    }
 }
